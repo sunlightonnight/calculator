@@ -6,9 +6,24 @@ while True:
     print("4. Деление (/)")
     print("5. Выход")
 
-    first_numb = int(input("Введите первое число:"))
-    second_numb = int(input("Введите второе число:"))
-    operation = int(input("Введите номер операции:"))
+    while True:
+        try:
+            first_numb = int(input("Введите первое число:"))
+            break
+        except ValueError:
+            print("Ошибка! Нужно ввести число. Попробуйте снова.")
+    while True:
+        try:
+            second_numb = int(input("Введите второе число:"))
+            break
+        except ValueError:
+            print("Ошибка! Нужно ввести число. Попробуйте снова.")
+    while True:
+        try:
+            operation = int(input("Введите номер операции:"))
+            break
+        except ValueError:
+            print("Ошибка! Нужно ввести число. Попробуйте снова.")
 
     if operation == 1:
         print(first_numb + second_numb)
