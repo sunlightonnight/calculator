@@ -1,34 +1,30 @@
-# Calculator
-
-A simple command-line calculator written in Python. Supports addition, subtraction, multiplication, division, and exit.
+# Калькулятор
 
 Простой калькулятор в консоли на Python. Поддерживает сложение, вычитание, умножение, деление и выход.
 
----
-
-## How to run / Как запустить
-
-1. Make sure you have Python installed.
-2. Download `calculator.py`.
-3. Run in terminal: `python calculator.py`
-
-1. Убедись, что у тебя установлен Python.
-2. Скачай файл `calculator.py`.
-3. Запусти в терминале: `python calculator.py`
+A simple command-line calculator in Python. Supports addition, subtraction, multiplication, division, and exit.
 
 ---
 
-## Commands / Команды
+## Как запустить / How to run
 
-1. Addition (+) / Сложение (+)
-2. Subtraction (-) / Вычитание (-)
-3. Multiplication (*) / Умножение (*)
-4. Division (/) / Деление (/)
-5. Exit / Выход
+1. Установи Python 3.x / Install Python 3.x
+2. Скачай файл `calculator.py` / Download `calculator.py`
+3. Запусти в терминале: `python calculator.py` / Run in terminal: `python calculator.py`
 
 ---
 
-## Example / Пример
+## Команды / Commands
+
+1. Сложение (+) / Addition (+)
+2. Вычитание (-) / Subtraction (-)
+3. Умножение (*) / Multiplication (*)
+4. Деление (/) / Division (/)
+5. Выход / Exit
+
+---
+
+## Пример / Example
 
 --- КАЛЬКУЛЯТОР ---
 
@@ -45,20 +41,60 @@ A simple command-line calculator written in Python. Supports addition, subtracti
 
 ---
 
-## About / О проекте
+## Код / Code
 
-Калькулятор делает каждый новичок, ну и я решил не отставать, просто чтобы было. 
+```python
+def calculator():
+    print("--- КАЛЬКУЛЯТОР ---\n")
+    print("1. Сложение (+)")
+    print("2. Вычитание (-)")
+    print("3. Умножение (*)")
+    print("4. Деление (/)")
+    print("5. Выход\n")
 
-Every beginner makes a calculator, so I decided to keep up, just for the sake of it.
+    while True:
+        try:
+            choice = int(input("Введите номер операции: "))
+            if choice == 5:
+                print("Выход из калькулятора.")
+                break
+            if choice < 1 or choice > 5:
+                print("Ошибка! Выберите номер от 1 до 5.")
+                continue
+
+            num1 = float(input("Введите первое число: "))
+            num2 = float(input("Введите второе число: "))
+
+            if choice == 1:
+                result = num1 + num2
+                print(f"Результат: {result}")
+            elif choice == 2:
+                result = num1 - num2
+                print(f"Результат: {result}")
+            elif choice == 3:
+                result = num1 * num2
+                print(f"Результат: {result}")
+            elif choice == 4:
+                if num2 == 0:
+                    print("Ошибка! Деление на ноль невозможно.")
+                else:
+                    result = num1 / num2
+                    print(f"Результат: {result}")
+        except ValueError:
+            print("Ошибка! Нужно ввести число, а не буквы.")
+
+if __name__ == "__main__":
+    calculator()
+```
 
 ---
 
-## Author / Автор
+## Автор / Author
 
 **sunlightonnight**
 
 ---
 
-## License / Лицензия
+## Лицензия / License
 
 MIT
